@@ -4,14 +4,23 @@
     "nome": "Cadillacs and Dinosaurs (port para SNES)",
     "emoji": "🦖",
     "jogo": "Cadillacs and Dinosaurs (Arcade)",
-    "versao": "beta 1",
+    "versao": "beta 2",
     "imagem": "",
     "resumo": "Port do beat 'em up de arcade Cadillacs and Dinosaurs para o Super Nintendo.",
     "detalhes": [
       "Leva o beat 'em up de arcade Cadillacs and Dinosaurs para o Super Nintendo, adaptando o que for preciso às limitações do hardware.",
       "O patch é aplicado sobre o arquivo dino.zip (romset do MAME, versão World 930201), e não sobre uma ROM de console."
     ],
-    "nota": "Versão beta 1: primeira versão de teste do port.",
+    "nota": "Versão beta 2: segunda versão de teste do port, com correções gráficas, de som e otimizações de desempenho.",
+    "mudancas": [
+      "beta 2 — Correção do lixo gráfico no BG3",
+      "beta 2 — Flicker de sprites estabilizado",
+      "beta 2 — Voz do golpe especial corrigida",
+      "beta 2 — Água do pântano animada",
+      "beta 2 — Redução do jogo a 2/3 na horizontal (aspect ratio corrigido)",
+      "beta 2 — Otimizações: cache do JanMonta, cache da OAM e fila de DMA no vblank",
+      "beta 2 — Laço do jogo mais leve: tick médio de 174,7 para 145,7 linhas na área 1 e de 208,2 para 151,1 na área 4"
+    ],
     "rom": {
       "nome": "dino.zip (World 930201, coolrom)",
       "crc32": "EC8191D4",
@@ -45,7 +54,7 @@
       "ROM FastROM de 4 MB com SRAM de 8 KB, com cabeçalho adequado para hardware",
       "Menu de cheats na pausa: Multi Jump, Inf. Life, Super Shot, Inf. Weapon, Max Damage e Saber On (botão X)",
       "v1.3 — Compatibilidade com o primeiro modelo de placa do SNES: corrige bug com o DMA usado na introdução.",
-    "v1.2 — Correção de pequenos glitches visuais nos chefes tigre, estrela e lacraia.",
+      "v1.2 — Correção de pequenos glitches visuais nos chefes tigre, estrela e lacraia.",
       "v1.1 — Melhoria na espada do Zero",
       "Para compensar a CPU fazendo o trabalho do chip, alguns efeitos visuais foram simplificados (holofote e lasers atualizados em quadros alternados, cone do holofote a 30 Hz, pisca dos mísseis, abelhas do Blast Hornet)"
     ],
@@ -83,7 +92,7 @@
       "Tradução de textos, menus, diálogos e créditos para Português do Brasil",
       "Expansão da ROM para 4 MB",
       "v1.8 — Compatibilidade com o primeiro modelo de placa do SNES: corrige bug com o DMA usado na introdução.",
-    "v1.7 — Se o cartucho tiver SRAM, salva o último password gerado e preenche automaticamente na tela de passwords.",
+      "v1.7 — Se o cartucho tiver SRAM, salva o último password gerado e preenche automaticamente na tela de passwords.",
       "v1.6 — Correção no chefe Serges.",
       "v1.6 — Correção do wireframe do chefe final.",
       "v1.5 — Correção de cálculos de ângulo e posição em situações raras, em inimigos e efeitos que ainda usavam o chip Cx4 diretamente.",
@@ -127,7 +136,7 @@
       "Expansão da ROM para 4 MB",
       "Inclui uma função secreta de desenvolvimento",
       "v1.4 — Compatibilidade com o primeiro modelo de placa do SNES: corrige bug com o DMA usado na introdução.",
-    "v1.3 — Correção de pequenos glitches visuais nos chefes tigre, estrela e lacraia.",
+      "v1.3 — Correção de pequenos glitches visuais nos chefes tigre, estrela e lacraia.",
       "v1.2 — Se o cartucho tiver SRAM, salva o último password gerado e preenche automaticamente na tela de passwords.",
       "v1.1 — Ride Armor: corrige o ícone da arma solto no HUD sem a barra de energia.",
       "v1.1 — Barra do chefe ao pausar: elimina glitch com bloco cinza durante a pausa.",
