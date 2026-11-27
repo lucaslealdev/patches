@@ -1,5 +1,31 @@
 [
   {
+    "id": "lucky-luke",
+    "nome": "Lucky Luke (versão NTSC)",
+    "emoji": "🤠",
+    "jogo": "Lucky Luke (SNES, Europa)",
+    "versao": "1.0",
+    "imagem": "",
+    "resumo": "Faz o jogo europeu (PAL) funcionar em consoles NTSC.",
+    "detalhes": [
+      "Lucky Luke foi lançado só na Europa e trava em consoles NTSC. O patch remove a trava de região e corrige os gráficos que se perdiam por causa do tempo de V-blank mais curto do NTSC.",
+      "Também otimiza partes do código para reduzir a lentidão em cenas pesadas, como perto do poço. A ROM é expandida de 1,5 MB para 2 MB. A ROM de origem precisa estar sem cabeçalho de copiador (512 bytes)."
+    ],
+    "nota": "A imagem tem uma margem preta fixa de 12 linhas embaixo. Como o jogo foi feito para 50 Hz, em NTSC ele roda cerca de 20% mais rápido, e ainda pode haver lentidão em cenas pesadas.",
+    "mudancas": [
+      "Remoção da trava de região PAL",
+      "Correção dos gráficos perdidos no V-blank mais curto do NTSC",
+      "Envio mais rápido dos gráficos do personagem e dos balões de fala",
+      "Redução da lentidão perto do poço",
+      "ROM expandida para 2 MB"
+    ],
+    "rom": {
+      "nome": "Lucky Luke (E).smc",
+      "crc32": "7E2C7143",
+      "sha1": "82CEF93F124906E49C4E9EC6F58E23EF7E9F77F9"
+    }
+  },
+  {
     "id": "cadillacs-and-dinosaurs",
     "nome": "Cadillacs and Dinosaurs (port para SNES)",
     "emoji": "🦖",
