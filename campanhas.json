@@ -11,5 +11,18 @@
     ],
     "risco": "Adaptar o jogo de PAL para NTSC pode exigir ajustes de velocidade e de áudio, e só dá para saber o tamanho do trabalho depois de começar.",
     "patch": ""
+  },
+  {
+    "id": "tengai-makyou-zero",
+    "nome": "Tengai Makyou Zero sem chips especiais",
+    "emoji": "🐉",
+    "jogo": "Tengai Makyou Zero (Super Famicom, Japão)",
+    "imagem": "",
+    "resumo": "Rodar o jogo sem o chip SPC7110 e sem o relógio (RTC), em uma ROM de 8 MB.",
+    "detalhes": [
+      "Tengai Makyou Zero usa o chip SPC7110, que descomprime os dados durante o jogo, e um relógio de tempo real (RTC). O patch vai remover a necessidade dos dois, gerando uma ROM de 8 MB."
+    ],
+    "risco": "Os dados descomprimidos precisam caber nos 8 MB e os recursos que dependem do relógio precisam ser adaptados. Só dá para saber o tamanho do trabalho depois de começar.",
+    "patch": ""
   }
 ]
