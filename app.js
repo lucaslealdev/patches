@@ -37,6 +37,17 @@ const guardado = {
   },
 };
 
+// Id anônimo deste navegador. O Worker usa (junto com o IP) para reconhecer Pix seguidos
+// da mesma pessoa e variar o valor em 1 centavo, senão o banco pode recusar o Pix repetido.
+function idCliente() {
+  let id = guardado.ler("cliente");
+  if (typeof id !== "string" || !/^[0-9a-f-]{36}$/.test(id)) {
+    id = crypto.randomUUID?.() ?? null;
+    if (id) guardado.gravar("cliente", id);
+  }
+  return id;
+}
+
 async function api(caminho, opcoes = {}) {
   const resp = await fetch(API + caminho, {
     ...opcoes,
@@ -247,8 +258,8 @@ async function gerarPix(p) {
   btn.disabled = true;
   btn.textContent = "⏳ Gerando Pix…";
   try {
-    const pix = await api("/api/pagar", { method: "POST", body: JSON.stringify({ patch: p.id, valor_centavos: valor }) });
-    const dados = { ...pix, valor };
+    const pix = await api("/api/pagar", { method: "POST", body: JSON.stringify({ patch: p.id, valor_centavos: valor, cliente: idCliente() }) });
+    const dados = { ...pix, valor: pix.valor_centavos ?? valor };
     guardado.gravar(`pix:${p.id}`, dados);
     mostrarPix(alvoPatch(p), dados);
   } catch (err) {
@@ -276,6 +287,7 @@ function mostrarPix(alvo, pix) {
   box.dataset.estado = "pix";
   box.innerHTML = `
     <h3>Pague ${pix.valor ? reais(pix.valor) : ""} com Pix</h3>
+    ${pix.valor_pedido_centavos > pix.valor ? `<p class="nota">💡 Ajustamos para ${reais(pix.valor)} (em vez de ${reais(pix.valor_pedido_centavos)}) porque alguns bancos bloqueiam Pix repetido do mesmo valor. O valor confirmado é exatamente este.</p>` : ""}
     ${pix.qr_code_base64 ? `<img class="qr" src="data:image/png;base64,${pix.qr_code_base64}" alt="QR code Pix">` : ""}
     <label class="copia-cola">Pix copia e cola
       <textarea readonly rows="3">${esc(pix.qr_code || "")}</textarea>
@@ -649,8 +661,8 @@ async function gerarPixDoacao(c) {
   btn.disabled = true;
   btn.textContent = "⏳ Gerando Pix…";
   try {
-    const pix = await api("/api/doar", { method: "POST", body: JSON.stringify({ campanha: c.id, valor_centavos: valor }) });
-    const dados = { ...pix, valor };
+    const pix = await api("/api/doar", { method: "POST", body: JSON.stringify({ campanha: c.id, valor_centavos: valor, cliente: idCliente() }) });
+    const dados = { ...pix, valor: pix.valor_centavos ?? valor };
     guardado.gravar(`doacao:${c.id}`, dados);
     mostrarPix(alvoDoacao(c), dados);
   } catch (err) {
