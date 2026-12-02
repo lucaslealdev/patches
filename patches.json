@@ -11,7 +11,7 @@
       "Tintin in Tibet foi lançado só na Europa e trava em consoles NTSC. O patch remove a trava de região e adapta o jogo para rodar em NTSC, com a tela ocupando as 224 linhas e sem margem preta.",
       "Inclui a tradução completa para Português do Brasil: menus, diálogos, balões, créditos e logotipo da tela-título, com acentuação. A ROM de origem precisa estar sem cabeçalho de copiador (1,5 MB) e a saída tem 2 MB."
     ],
-    "nota": "Testado só no emulador Mesen 2, não em console real. Senha, chefes e modo de dois jogadores ainda não foram testados na tradução.",
+    "nota": "Senha, chefes e modo de dois jogadores ainda não foram testados na tradução.",
     "mudancas": [
       "Remoção da trava de região PAL",
       "Tela inteira em NTSC (224 linhas), sem margem preta",
