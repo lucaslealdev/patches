@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://lucaspatcher.lucasleal.workers.dev http://localhost:8787; base-uri 'none'; form-action 'none'">
+  <title>Administração · lucasleal.dev</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="adm-topo">
+    <h1>Administração</h1>
+    <div id="sessao" class="adm-sessao" hidden>
+      <span id="usuario-atual"></span>
+      <button class="btn" id="btn-senha" type="button">Trocar senha</button>
+      <button class="btn" id="btn-sair" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main class="adm">
+    <form id="form-login" class="adm-caixa adm-login" hidden>
+      <h2>Entrar</h2>
+      <label>Usuário <input id="login-usuario" name="usuario" autocomplete="username" required></label>
+      <label>Senha <input id="login-senha" name="senha" type="password" autocomplete="current-password" required></label>
+      <p id="login-erro" class="erro" role="alert"></p>
+      <button class="btn btn-primario" type="submit">Entrar</button>
+    </form>
+
+    <form id="form-senha" class="adm-caixa adm-login" hidden>
+      <h2>Trocar senha</h2>
+      <input id="senha-usuario" type="text" autocomplete="username" hidden>
+      <label>Senha atual <input id="senha-atual" type="password" autocomplete="current-password" required></label>
+      <label>Nova senha (mín. 10 caracteres) <input id="senha-nova" type="password" autocomplete="new-password" minlength="10" required></label>
+      <label>Repita a nova senha <input id="senha-nova2" type="password" autocomplete="new-password" minlength="10" required></label>
+      <p id="senha-msg" class="erro" role="alert"></p>
+      <div class="adm-acoes">
+        <button class="btn btn-primario" type="submit">Salvar</button>
+        <button class="btn" id="btn-senha-cancelar" type="button">Cancelar</button>
+      </div>
+    </form>
+
+    <div id="painel" hidden>
+      <section class="adm-cards" aria-label="Resumo">
+        <div class="adm-card"><span>Transações</span><strong id="c-total">–</strong><small id="c-total-sub"></small></div>
+        <div class="adm-card ok"><span>Pagas</span><strong id="c-pagas">–</strong><small id="c-pagas-sub"></small></div>
+        <div class="adm-card nao"><span>Não pagas</span><strong id="c-nao">–</strong><small id="c-nao-sub"></small></div>
+      </section>
+
+      <div class="adm-grade">
+        <section class="adm-caixa">
+          <div class="adm-titulo">
+            <h2>Transações</h2>
+            <button class="btn" id="btn-atualizar" type="button">Atualizar</button>
+          </div>
+          <form id="filtros" class="adm-filtros">
+            <input id="f-busca" type="search" placeholder="Buscar por id, id do Mercado Pago ou patch" aria-label="Buscar">
+            <select id="f-status" aria-label="Status">
+              <option value="">Todos os status</option>
+              <option value="pago">Pagas</option>
+              <option value="nao-pago">Não pagas</option>
+              <option value="pendente">Pendentes (Pix válido)</option>
+              <option value="expirado">Expiradas</option>
+              <option value="cancelado">Canceladas/recusadas</option>
+            </select>
+            <select id="f-tipo" aria-label="Tipo">
+              <option value="">Todos os tipos</option>
+              <option value="download">Download</option>
+              <option value="doacao">Doação (campanha)</option>
+            </select>
+            <select id="f-patch" aria-label="Patch ou campanha"><option value="">Todos os patches</option></select>
+            <label class="adm-data">De <input id="f-de" type="date"></label>
+            <label class="adm-data">Até <input id="f-ate" type="date"></label>
+            <button class="btn-link" id="btn-limpar" type="button">Limpar filtros</button>
+          </form>
+          <p id="t-info" class="adm-info"></p>
+          <div class="adm-tabela-rolagem">
+            <table class="adm-tabela">
+              <thead><tr><th>Data</th><th>Patch / campanha</th><th>Tipo</th><th class="num">Valor</th><th>Status</th><th>Ids</th></tr></thead>
+              <tbody id="t-linhas"></tbody>
+            </table>
+          </div>
+          <div class="adm-paginacao">
+            <button class="btn" id="btn-anterior" type="button">← Anterior</button>
+            <span id="t-pagina"></span>
+            <button class="btn" id="btn-proxima" type="button">Próxima →</button>
+          </div>
+        </section>
+
+        <section class="adm-caixa">
+          <h2>Mais baixados</h2>
+          <p class="adm-info">Downloads liberados: Pix aprovado + cortesia.</p>
+          <table class="adm-tabela">
+            <thead><tr><th>#</th><th>Patch</th><th class="num">Pagos</th><th class="num">Cortesia</th><th class="num">Total</th></tr></thead>
+            <tbody id="ranking"></tbody>
+          </table>
+          <p class="adm-info" id="saldo"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
