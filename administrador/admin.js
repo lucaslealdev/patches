@@ -13,6 +13,7 @@ const nomes = {}; // id -> nome amigável (patches.json + campanhas.json)
 let pagina = 1;
 let totalPaginas = 1;
 let pedido = 0; // descarta respostas fora de ordem
+let aparelho = ""; // filtro "mesmo aparelho" (início do hash anônimo do navegador)
 
 const reais = (c) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const num = (n) => Number(n).toLocaleString("pt-BR");
@@ -147,6 +148,8 @@ async function carregarResumo() {
     $("#c-pagas-sub").textContent = `${reais(c.recebido_centavos)} recebidos${pct(c.pagas)}`;
     $("#c-nao").textContent = num(c.nao_pagas);
     $("#c-nao-sub").textContent = `${num(c.pendentes)} ainda dentro da validade${pct(c.nao_pagas)}`;
+    $("#c-apar").textContent = num(r.aparelhos.pagantes);
+    $("#c-apar-sub").textContent = `${num(r.aparelhos.recorrentes)} ${r.aparelhos.recorrentes === 1 ? "pagou" : "pagaram"} mais de uma vez`;
     $("#saldo").textContent = `Saldo de cortesia atual: ${reais(r.saldo_centavos)}`;
 
     const tbody = $("#ranking");
@@ -196,6 +199,7 @@ async function carregarTransacoes() {
   const q = new URLSearchParams({ pagina: String(pagina) });
   const busca = $("#f-busca").value.trim();
   if (busca) q.set("busca", busca);
+  if (aparelho) q.set("aparelho", aparelho);
   for (const [campo, sel] of [["status", "#f-status"], ["tipo", "#f-tipo"], ["patch", "#f-patch"]]) {
     if ($(sel).value) q.set(campo, $(sel).value);
   }
@@ -222,15 +226,27 @@ async function carregarTransacoes() {
       if (nomes[t.patch]) alvo.append(el("code", t.patch));
       const st = el("td");
       st.append(el("span", STATUS[t.status] || t.status, `st st-${t.status}`));
+      const ap = el("td");
+      if (t.aparelho) {
+        const b = el("button", t.aparelho.slice(0, 8), "adm-aparelho");
+        b.type = "button";
+        b.title = "Ver todas as transações deste aparelho";
+        b.append(el("small", `${num(t.aparelho_pix)} Pix · ${num(t.aparelho_pagos)} pagos`));
+        b.addEventListener("click", () => filtrarAparelho(t.aparelho));
+        ap.append(b);
+      } else {
+        ap.append(el("span", "–", "adm-sem"));
+        ap.title = "Pix sem identificador de aparelho";
+      }
       const ids = el("td");
       ids.append(el("code", t.id), el("code", `MP: ${t.mp_id ?? "–"}`));
-      tr.append(el("td", dataHora(t.criado_em), "data"), alvo, el("td", TIPO[t.tipo] || t.tipo), el("td", reais(t.valor_centavos), "num"), st, ids);
+      tr.append(el("td", dataHora(t.criado_em), "data"), alvo, el("td", TIPO[t.tipo] || t.tipo), el("td", reais(t.valor_centavos), "num"), st, ap, ids);
       tbody.append(tr);
     }
     if (!r.transacoes.length) {
       const tr = document.createElement("tr");
       const td = el("td", "Nenhuma transação com esses filtros.");
-      td.colSpan = 6;
+      td.colSpan = 7;
       tr.append(td);
       tbody.append(tr);
     }
@@ -238,6 +254,15 @@ async function carregarTransacoes() {
     if (meu === pedido && !(e instanceof ErroSessao)) $("#t-info").textContent = e.message;
   }
 }
+
+function filtrarAparelho(id) {
+  aparelho = id;
+  const chip = $("#f-aparelho");
+  chip.textContent = id ? `Aparelho ${id.slice(0, 8)} ✕` : "";
+  chip.hidden = !id;
+  filtrar();
+}
+$("#f-aparelho").addEventListener("click", () => filtrarAparelho(""));
 
 function filtrar() {
   pagina = 1;
@@ -251,7 +276,7 @@ $("#f-busca").addEventListener("input", () => {
 });
 for (const s of ["#f-status", "#f-tipo", "#f-patch", "#f-de", "#f-ate"]) $(s).addEventListener("change", filtrar);
 $("#filtros").addEventListener("submit", (ev) => { ev.preventDefault(); filtrar(); });
-$("#btn-limpar").addEventListener("click", () => { $("#filtros").reset(); filtrar(); });
+$("#btn-limpar").addEventListener("click", () => { $("#filtros").reset(); filtrarAparelho(""); });
 $("#btn-anterior").addEventListener("click", () => { if (pagina > 1) { pagina--; carregarTransacoes(); } });
 $("#btn-proxima").addEventListener("click", () => { if (pagina < totalPaginas) { pagina++; carregarTransacoes(); } });
 $("#btn-atualizar").addEventListener("click", () => { carregarResumo(); carregarTransacoes(); });

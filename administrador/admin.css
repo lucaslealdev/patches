@@ -17,7 +17,7 @@
 .adm .erro { margin: 0; min-height: 1.2em; color: var(--erro); font-size: .9rem; }
 .adm .erro.ok { color: inherit; }
 
-.adm-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.adm-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
 .adm-card { background: var(--superficie); border: 1px solid var(--borda); border-left-width: 4px; border-radius: var(--raio); padding: 14px 16px; display: grid; gap: 2px; }
 .adm-card span { color: var(--suave); font-size: .9rem; }
 .adm-card strong { font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -25,6 +25,13 @@
 .adm-card { border-left-color: var(--destaque); }
 .adm-card.ok { border-left-color: #2e9d5b; }
 .adm-card.nao { border-left-color: #c9822b; }
+.adm-card.apar { border-left-color: #3a8fc9; }
+
+.adm-chip { font: inherit; font-size: .85rem; color: var(--texto); background: var(--fundo); border: 1px solid var(--destaque); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.adm-aparelho { font: inherit; text-align: left; background: none; border: 0; padding: 0; color: var(--destaque); cursor: pointer; white-space: nowrap; }
+.adm-aparelho:hover { text-decoration: underline; }
+.adm-aparelho small { display: block; color: var(--suave); }
+.adm-sem { color: var(--suave); }
 
 .adm-grade { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
 .adm-titulo { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
@@ -52,6 +59,7 @@
 
 @media (max-width: 900px) {
   .adm-grade { grid-template-columns: 1fr; }
+  .adm-cards { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
   .adm-cards { grid-template-columns: 1fr; }

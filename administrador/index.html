@@ -48,6 +48,7 @@
         <div class="adm-card"><span>Transações</span><strong id="c-total">–</strong><small id="c-total-sub"></small></div>
         <div class="adm-card ok"><span>Pagas</span><strong id="c-pagas">–</strong><small id="c-pagas-sub"></small></div>
         <div class="adm-card nao"><span>Não pagas</span><strong id="c-nao">–</strong><small id="c-nao-sub"></small></div>
+        <div class="adm-card apar"><span>Aparelhos que pagaram</span><strong id="c-apar">–</strong><small id="c-apar-sub"></small></div>
       </section>
 
       <div class="adm-grade">
@@ -74,12 +75,13 @@
             <select id="f-patch" aria-label="Patch ou campanha"><option value="">Todos os patches</option></select>
             <label class="adm-data">De <input id="f-de" type="date"></label>
             <label class="adm-data">Até <input id="f-ate" type="date"></label>
+            <button class="adm-chip" id="f-aparelho" type="button" hidden title="Remover filtro de aparelho"></button>
             <button class="btn-link" id="btn-limpar" type="button">Limpar filtros</button>
           </form>
           <p id="t-info" class="adm-info"></p>
           <div class="adm-tabela-rolagem">
             <table class="adm-tabela">
-              <thead><tr><th>Data</th><th>Patch / campanha</th><th>Tipo</th><th class="num">Valor</th><th>Status</th><th>Ids</th></tr></thead>
+              <thead><tr><th>Data</th><th>Patch / campanha</th><th>Tipo</th><th class="num">Valor</th><th>Status</th><th>Aparelho</th><th>Ids</th></tr></thead>
               <tbody id="t-linhas"></tbody>
             </table>
           </div>
