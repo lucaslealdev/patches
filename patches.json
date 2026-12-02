@@ -17,8 +17,7 @@
       "Tela inteira em NTSC (224 linhas), sem margem preta",
       "Gráficos enviados dentro do V-blank mais curto do NTSC, sem perdas",
       "Tradução para Português do Brasil: menus, balões, créditos e logotipo",
-      "Acentuação em menus, balões e títulos",
-      "Tela-título com \"PATCH: LUCASLEAL.DEV\" no lugar de \"ALL RIGHTS RESERVED\""
+      "Acentuação em menus, balões e títulos"
     ],
     "rom": {
       "nome": "Tin Tin in Tibet (E).smc",
