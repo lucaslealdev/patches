@@ -1,5 +1,32 @@
 [
   {
+    "id": "tintin-in-tibet",
+    "nome": "Tintin no Tibete (NTSC, português)",
+    "emoji": "🧭",
+    "jogo": "Tintin in Tibet (SNES, Europa)",
+    "versao": "1.0",
+    "imagem": "",
+    "resumo": "Faz o jogo europeu (PAL) funcionar em consoles NTSC, com tradução para Português do Brasil.",
+    "detalhes": [
+      "Tintin in Tibet foi lançado só na Europa e trava em consoles NTSC. O patch remove a trava de região e adapta o jogo para rodar em NTSC, com a tela ocupando as 224 linhas e sem margem preta.",
+      "Inclui a tradução completa para Português do Brasil: menus, diálogos, balões, créditos e logotipo da tela-título, com acentuação. A ROM de origem precisa estar sem cabeçalho de copiador (1,5 MB) e a saída tem 2 MB."
+    ],
+    "nota": "Testado só no emulador Mesen 2, não em console real. Senha, chefes e modo de dois jogadores ainda não foram testados na tradução.",
+    "mudancas": [
+      "Remoção da trava de região PAL",
+      "Tela inteira em NTSC (224 linhas), sem margem preta",
+      "Gráficos enviados dentro do V-blank mais curto do NTSC, sem perdas",
+      "Tradução para Português do Brasil: menus, balões, créditos e logotipo",
+      "Acentuação em menus, balões e títulos",
+      "Tela-título com \"PATCH: LUCASLEAL.DEV\" no lugar de \"ALL RIGHTS RESERVED\""
+    ],
+    "rom": {
+      "nome": "Tin Tin in Tibet (E).smc",
+      "crc32": "F1DCE2B7",
+      "sha1": "F93338ABC37FCF77E68C4C8C1CBAB9EFCA32B5B4"
+    }
+  },
+  {
     "id": "lucky-luke",
     "nome": "Lucky Luke (versão NTSC)",
     "emoji": "🤠",
