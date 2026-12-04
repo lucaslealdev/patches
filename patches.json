@@ -12,7 +12,6 @@
       "O resultado é uma ROM ExHiROM comum de 8 MB, com SRAM de 8 KB, já com a tradução completa para Português do Brasil. Nas cenas medidas o tempo de carga ficou igual ao do original (diferença de 0 a 1 quadro). O patch é aplicado sobre a ROM japonesa original, sem tradução.",
       "Como não há relógio com bateria, a cada vez que o console é ligado ou reiniciado o jogo mostra a tela \"Digite a data e hora atuais\": cima/baixo muda o número e A confirma. O relógio do jogo (eventos por hora e dia) passa a usar essa data."
     ],
-    "nota": "Testado no Mesen2. Ainda não foi testado em console real, bsnes/higan nem FXPAK/SD2SNES (alguns deles mapeiam a SRAM de ExHiROM em outro lugar, o que pode impedir o save).",
     "creditos": [
       {
         "titulo": "Créditos da tradução",
