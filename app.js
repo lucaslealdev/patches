@@ -123,6 +123,17 @@ async function atualizarSaldo() {
 // ---------------------------------------------------------------------------
 // Modal do patch
 
+// creditos: texto simples ou lista de grupos { titulo, itens: [{ papel, nome }] }.
+function creditosHtml(c) {
+  if (!c) return "";
+  if (typeof c === "string") return `<p class="creditos"><strong>Créditos:</strong> ${esc(c)}</p>`;
+  return c.map((g) => `
+    <h3>${esc(g.titulo)}</h3>
+    <dl class="rom creditos">
+      ${g.itens.map((i) => `<dt>${esc(i.papel)}</dt><dd>${esc(i.nome)}</dd>`).join("")}
+    </dl>`).join("");
+}
+
 function abrirPatch(id) {
   const p = patches.find((x) => x.id === id);
   if (!p || emDesenvolvimento(p)) return;
@@ -136,7 +147,7 @@ function abrirPatch(id) {
     ${(p.detalhes || []).map((t) => `<p>${esc(t)}</p>`).join("")}
     ${p.nota ? `<p class="nota"><strong>⚠️ Nota:</strong> ${esc(p.nota)}</p>` : ""}
     ${p.mudancas?.length ? `<h3>O que muda</h3><ul>${p.mudancas.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-    ${p.creditos ? `<p class="creditos"><strong>Créditos:</strong> ${esc(p.creditos)}</p>` : ""}
+    ${creditosHtml(p.creditos)}
     ${p.links?.length ? `<p class="links">${p.links.map((l) => `🔗 <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.texto)}</a>`).join("<br>")}</p>` : ""}
     ${p.rom ? `
       <h3>${[].concat(p.rom).length > 1 ? "ROMs aceitas" : "ROM necessária"}</h3>

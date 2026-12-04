@@ -1,5 +1,69 @@
 [
   {
+    "id": "tengai-makyou-zero",
+    "nome": "Tengai Makyou Zero (português, sem chips especiais)",
+    "emoji": "🐉",
+    "jogo": "Tengai Makyou Zero (Super Famicom, Japão)",
+    "versao": "1.0",
+    "imagem": "",
+    "resumo": "Tradução para Português do Brasil que roda sem o chip SPC7110 e sem o relógio (RTC), em uma ROM comum de 8 MB.",
+    "detalhes": [
+      "Tengai Makyou Zero usa o chip SPC7110, que descomprime os dados durante o jogo, e um relógio de tempo real (RTC). Poucos emuladores e flashcarts suportam esse chip. O patch remove a necessidade dos dois: todos os 4.498 blocos de dados foram descomprimidos e guardados de novo dentro da ROM, a multiplicação/divisão do chip foi reescrita em 65816 e o relógio passou a ser contado pela própria CPU.",
+      "O resultado é uma ROM ExHiROM comum de 8 MB, com SRAM de 8 KB, já com a tradução completa para Português do Brasil. Nas cenas medidas o tempo de carga ficou igual ao do original (diferença de 0 a 1 quadro). O patch é aplicado sobre a ROM japonesa original, sem tradução.",
+      "Como não há relógio com bateria, a cada vez que o console é ligado ou reiniciado o jogo mostra a tela \"Digite a data e hora atuais\": cima/baixo muda o número e A confirma. O relógio do jogo (eventos por hora e dia) passa a usar essa data."
+    ],
+    "nota": "Testado no Mesen2. Ainda não foi testado em console real, bsnes/higan nem FXPAK/SD2SNES (alguns deles mapeiam a SRAM de ExHiROM em outro lugar, o que pode impedir o save).",
+    "creditos": [
+      {
+        "titulo": "Créditos da tradução",
+        "itens": [
+          {
+            "papel": "Responsável",
+            "nome": "Dindo"
+          },
+          {
+            "papel": "ASM e menus pré-renderizados",
+            "nome": "RetromanX"
+          },
+          {
+            "papel": "Correções nos menus de batalha",
+            "nome": "denim"
+          },
+          {
+            "papel": "Agradecimentos especiais",
+            "nome": "Joapeer e wifi"
+          }
+        ]
+      },
+      {
+        "titulo": "Créditos do patch",
+        "itens": [
+          {
+            "papel": "QA",
+            "nome": "Léo"
+          },
+          {
+            "papel": "Dev",
+            "nome": "Lucas Leal"
+          }
+        ]
+      }
+    ],
+    "mudancas": [
+      "Tradução completa para Português do Brasil",
+      "Sem o chip SPC7110: dados descomprimidos e reempacotados na ROM",
+      "Multiplicação e divisão do chip reescritas para a CPU do SNES",
+      "Relógio em software, com a data pedida ao ligar",
+      "ROM ExHiROM comum de 8 MB, com SRAM de 8 KB",
+      "Menu de truques: no menu de campo (X), aperte Select"
+    ],
+    "rom": {
+      "nome": "Tengai Makyou Zero (Japan).sfc",
+      "crc32": "1E327BD9",
+      "sha1": "91FF16DA242D39736AEAD4D360BF6BF7C0AFCE82"
+    }
+  },
+  {
     "id": "tintin-in-tibet",
     "nome": "Tintin no Tibete (NTSC, português)",
     "emoji": "🧭",
